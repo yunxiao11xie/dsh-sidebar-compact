@@ -50,10 +50,12 @@ already loaded plugin only need a page refresh).
 
 ## Maintenance note
 
-The rules target the shipped sidebar's CSS-module prefix `wtg9ga_` (verified on
-DSH 0.2.2-rc.2; older releases used `csseja_`). Search the packaged client
-bundle (`@deepseek-ai/dsh-client-ui-sidebar/lib/client.js`) and update
-`SIDEBAR_PREFIX` in `client.js` after a DSH upgrade.
+The rules target the shipped sidebar's CSS-module prefix. It rotates between
+DSH builds (`csseja_` on rc.1, `wtg9ga_` on rc.2, `OgAdAW_` on rc.3+), so
+`SIDEBAR_PREFIXES` in `client.js` holds one entry per known build and the rules
+are emitted once per prefix. After a DSH upgrade, search the packaged client
+bundle (`@deepseek-ai/dsh-client-ui-sidebar/lib/client.js`) for the new prefix
+and append it to the array.
 
 Two 0.2.2 changes the rules account for:
 

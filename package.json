@@ -1,6 +1,6 @@
 {
   "name": "dsh-sidebar-compact",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
   "description": "Sidebar compaction for the DeepSeek Harness Web UI: two footer actions and two global panel rows per line, freeing vertical space for the workspace list.",
   "keywords": [

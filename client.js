@@ -6,10 +6,10 @@ window.__ModuleLoader__.load({
     const STYLE_ID = 'dsh-sidebar-compact-style';
 
     // CSS-module prefix of the shipped sidebar (@deepseek-ai/dsh-client-ui-sidebar,
-    // SidebarRoot.module.css). It changes between DSH builds: re-read it from the
-    // packaged client bundle after an upgrade (search the asar for
-    // "SidebarRoot.module.css" and take the class before the first underscore).
-    const SIDEBAR_PREFIX = 'wtg9ga_';
+    // SidebarRoot.module.css). It rotates between DSH builds (rc.1 csseja_ /
+    // rc.2 wtg9ga_): emit rules once per known prefix so one package serves
+    // both releases; append the next one here when DSH bumps again.
+    const SIDEBAR_PREFIXES = ['csseja_', 'wtg9ga_', 'OgAdAW_'];
 
     // Two footer action entries share one line in wide mode. Their rows wrap an
     // anonymous container div and carry width:100%, so the wrapper becomes a
@@ -21,7 +21,7 @@ window.__ModuleLoader__.load({
     // renders glyphs without labels, keeps its shipped vertical layout.
     const PANEL_LIST_TWO_COL = true;
 
-    function css() {
+    function cssForPrefix(SIDEBAR_PREFIX) {
       return `
 ${FOOTER_ACTIONS_TWO_COL ? `
 /* Sidebar footer action rows: two entries share one line in wide mode.
@@ -72,6 +72,10 @@ ${PANEL_LIST_TWO_COL ? `
 }
 ` : ''}
 `;
+    }
+
+    function css() {
+      return SIDEBAR_PREFIXES.map((p) => cssForPrefix(p)).join('\n');
     }
 
     function installStyles() {
